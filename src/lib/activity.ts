@@ -1,0 +1,31 @@
+/** Human labels for account activity events (Profile and dashboard). Unknown actions are tidied automatically. */
+const ACTION_LABEL: Record<string, string> = {
+  USER_REGISTER: 'Account created',
+  USER_LOGIN: 'Signed in',
+  'email.verified': 'Email verified',
+  'password.changed': 'Password changed',
+  'password.reset': 'Password reset',
+  'mfa.totp_enabled': 'Authenticator app turned on',
+  'mfa.totp_disabled': 'Authenticator app turned off',
+  'mfa.email_enabled': 'Emailed codes turned on',
+  'mfa.email_disabled': 'Emailed codes turned off',
+  'mfa.recovery_used': 'Recovery code used',
+  'mfa.recovery_regenerated': 'Recovery codes regenerated',
+  'apikey.created': 'API key created',
+  'apikey.revoked': 'API key revoked',
+  'session.revoked': 'Session revoked',
+  'session.revoked_others': 'Other sessions revoked',
+  'billing.plan_changed': 'Plan changed (simulated)',
+  'billing.plan_ended': 'Subscription ended',
+  'billing.cancelled': 'Subscription cancelled',
+  'billing.resumed': 'Subscription resumed',
+  'account.reactivated': 'Account reactivated',
+  'account.deactivated': 'Account deactivated',
+  'onboarding.finished': 'Onboarding finished',
+  GOAL_CREATED: 'Goal created',
+  PROFILE_UPDATED: 'Profile updated',
+  ORDER_EXECUTED_SANDBOX: 'Sandbox order simulated',
+  DATA_EXPORTED: 'Data exported',
+};
+export const activityLabel = (a: string) =>
+  ACTION_LABEL[a] ?? a.replace(/[._]/g, ' ').toLowerCase().replace(/^./, (c) => c.toUpperCase());
